@@ -1,16 +1,12 @@
 name: TrendRadar Crawler (v6.10.0)
 
 on:
-  # Mac mini is now the primary hourly runner. Keep GitHub Actions as a
-  # manual fallback only, so it does not duplicate local collection/pushes.
   schedule:
-     - cron: "0 0 * * *"  
+    - cron: "0 0 * * *"
   workflow_dispatch:
-
 concurrency:
   group: crawler-${{ github.ref_name }}
   cancel-in-progress: true
-
 jobs:
   run-tracker:
     runs-on: ubuntu-latest
